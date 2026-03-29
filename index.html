@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>개령초등학교 월별 학교안전점검 체크리스트</title>
+  <link rel="icon" href="logo.jpg" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- script는 단 한 줄만, defer 필수 -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo-area">
+      <img src="logo.jpg" class="logo" alt="학교 로고" />
+      <h2>개령초등학교</h2>
+    </div>
+
+    <div class="form-area">
+      <label>점검자: <input id="inspector" placeholder="성함입력해주세요" /></label>
+      <label>점검 날짜: <input id="date" type="date" /></label>
+      <!-- a → button, id=signBtn -->
+      <button id="signBtn" class="sidebar-sign-btn" type="button">서명</button>
+    </div>
+
+    <nav class="nav-menu">
+      <input type="radio" name="menu" id="m-class" hidden checked />
+      <label for="m-class" class="parent">교실 ▾</label>
+      <ul class="tree">
+        <li data-area="1-1반">1-1반</li><li data-area="2-1반">2-1반</li><li data-area="3-1반">3-1반</li>
+        <li data-area="4-1반">4-1반</li><li data-area="5-1반">5-1반</li><li data-area="6-1반">6-1반</li>
+        <li data-area="학습도움반">학습도움반</li><li data-area="돌봄교실">돌봄교실</li>
+        <li data-area="방과후교실(미술실)">방과후교실(미술실)</li><li data-area="방과후교실(무용실)">방과후교실(무용실)</li>
+      </ul>
+
+      <input type="radio" name="menu" id="m-office" hidden />
+      <label for="m-office" class="parent">관리실 ▾</label>
+      <ul class="tree">
+        <li data-area="교장실">교장실</li><li data-area="교무실">교무실</li><li data-area="행정실">행정실</li>
+      </ul>
+
+      <button type="button" 
+        data-area="도서관" 
+        class="parent direct-menu flex items-center w-full"
+      >
+        <span>도서관</span>
+      </button>
+
+      <button type="button" 
+        data-area="과학실" 
+        class="parent direct-menu flex items-center w-full"
+      >
+        <span>과학실</span>
+      </button>
+
+      <button type="button" 
+        data-area="보건실" 
+        class="parent direct-menu flex items-center w-full"
+      >
+        <span>보건실</span>
+      </button>
+
+      <button type="button" 
+        data-area="청운관(강당)" 
+        class="parent direct-menu flex items-center w-full"
+      >
+        <span>청운관(강당)</span>
+      </button>
+
+      <button type="button" 
+        data-area="식생활관" 
+        class="parent direct-menu flex items-center w-full"
+      >
+        <span>식생활관</span>
+      </button>
+
+      <button type="button" 
+        data-area="통학로" 
+        class="parent direct-menu flex items-center w-full"
+      >
+        <span>통학로</span>
+      </button>
+
+      <button type="button" 
+        data-area="건축물" 
+        class="parent direct-menu flex items-center w-full"
+      >
+        <span>건축물</span>
+      </button>
+
+    </nav>
+  </div>
+
+  <div class="main">
+    <header class="header">
+      <h1 id="page-title">YYYY년 MM월 학교안전점검 체크리스트</h1>
+      <div class="header-info">
+        <span id="print-date">점검 날짜: </span>
+        <span id="print-inspector-full">
+          점검자: <span id="print-inspector-name"></span>
+          (서명
+            <span class="sig-wrap">
+              <!-- 밑줄이 되는 영역 -->
+              <span class="sig-line"></span>
+              <!-- 실제 서명 이미지는 JS가 채움 -->
+              <img id="signature-img" class="signature" alt="signature">
+            </span>
+          )
+        </span>
+      </div>
+    </header>
+    <div class="content">
+      <div class="checklist-wrapper">
+        <div class="checklist-info">
+          <span class="school-logo">
+            <img src="logo.jpg" alt="logo" />
+            개령초등학교 <span id="area-display"></span>
+          </span>
+        </div>
+        <div class="legend"></div>
+        <table class="checklist-table">
+          <thead>
+            <tr><th>점검항목</th><th>점검결과</th><th>특이사항</th></tr>
+          </thead>
+          <tbody id="checklist-body"></tbody>
+        </table>
+        <div class="button-group">
+          <button id="printBtn" onclick="window.print()">🖨️ 출력</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
